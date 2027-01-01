@@ -3,125 +3,95 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Mandarin Flag Translation</title>
+    <title>Mandarin Verb Trainer &amp; Translator</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-        <!-- SLT UI Start -->
-        <div class="container slt-ui">
-            <h1>
-                Mandarin Verb Learning Tool<br>
-                <span class="subtitle">(中文动词学习工具)</span>
-            </h1>
-            <div id="modeSelect">
-                <button id="practiceModeBtn">
-                    Practice<br>
-                    <span class="btn-sub">(练习)</span>
-                </button>
-                <button id="quizModeBtn">
-                    Quiz<br>
-                    <span class="btn-sub">(测验)</span>
-                </button>
-            </div>
-            <div id="practiceSection" style="display:none;">
-                <h2>
-                    Practice
-                </h2>
-                <div class="practice-forms">
-                    <div class="practice-card">
-                        <form id="practiceFormEn">
-                            <div class="input-col">
-                                <input type="text" id="practiceInputEn" placeholder="Type an English verb" required>
-                                <span class="input-hint">(输入英语动词)</span>
-                            </div>
-                            <input type="text" id="practiceInputEnMandarin" readonly tabindex="-1" class="output-input" />
-                            <button type="submit">
-                                Show Mandarin<br>
-                                <span class="btn-sub">(显示中文)</span>
-                            </button>
-                        </form>
-                    </div>
-                    <div class="practice-card">
-                        <form id="practiceFormZh">
-                            <div class="input-col">
-                                <input type="text" id="practiceInputZh" placeholder="输入中文动词" required>
-                                <span class="input-hint">(Type a verb in Mandarin)</span>
-                            </div>
-                            <input type="text" id="practiceInputZhEnglish" readonly tabindex="-1" class="output-input" />
-                            <button type="submit">
-                                Show English<br>
-                                <span class="btn-sub">(显示英语)</span>
-                            </button>
-                        </form>
-                    </div>
-                </div>
-                <div id="practiceResults"></div>
-            </div>
-            <div id="quizSection" style="display:none;">
-                <h2>
-                    Quiz<br>
-                    <span class="subtitle">(测验)</span>
-                </h2>
-                <div id="quizPrompt"></div>
-                <form id="quizForm">
-                    <input type="text" id="quizInput" placeholder="Type the English translation" required>
-                    <button type="submit">
-                        Submit<br>
-                        <span class="btn-sub">(提交)</span>
-                    </button>
-                </form>
-                <div id="quizFeedback"></div>
-            </div>
-        </div>
-        <!-- SLT UI End -->
-    <div class="container">
-        <header class="site-header">
-            <div class="header-top">
-                <h1>Mandarin Translation Assistant (中文翻译助手)</h1>
-            </div>
-            <p class="tag">Fast, friendly translations with playful text animations (快速友好的翻译，带有俏皮的文本动画)</p>
+    <div class="container app">
+        <header class="app-header">
+            <div class="flag" aria-hidden="true"></div>
+            <h1>Mandarin Verb Trainer</h1>
+            <p class="tagline">Practice conjugations, test yourself, or translate words and phrases.<br>
+            <span class="tagline-local">练习动词变位，测试自己，或翻译单词和短语。</span></p>
         </header>
 
-        <form id="translateForm" class="controls" action="#" onsubmit="return false;">
-            <label for="input" class="visually-hidden">Text to translate (要翻译的文本)</label>
-            <input type="text" id="input" inputmode="text" autocomplete="off" placeholder="Type a word or phrase... (输入单词或短语...)">
-        </form>
+        <nav class="tabs" role="tablist" aria-label="Tools">
+            <button type="button" class="tab active" data-tab="practice" role="tab" aria-selected="true">
+                Practice Verbs <span class="tab-sub">练习动词</span>
+            </button>
+            <button type="button" class="tab" data-tab="quiz" role="tab" aria-selected="false">
+                Quiz <span class="tab-sub">测验</span>
+            </button>
+            <button type="button" class="tab" data-tab="translator" role="tab" aria-selected="false">
+                Translator <span class="tab-sub">翻译器</span>
+            </button>
+        </nav>
 
-        <div id="detectBar" class="detect-bar" aria-live="polite">
-            <div id="detectedInfo" class="detected-info">Detected: — → Translating to: —</div>
-            <label class="manual-toggle">
-                <input type="checkbox" id="manualToggle"> <span id="manualToggleLabel">Manual mode</span>
-            </label>
-        </div>
+        <!-- ============ PRACTICE TAB ============ -->
+        <section id="tab-practice" class="tab-panel active" role="tabpanel">
+            <p class="panel-desc">Type a verb in <strong>English</strong> or <strong>Mandarin</strong> — like "to eat" / "吃" — and see every tense.</p>
+            <form id="practiceForm" class="lookup-bar">
+                <input type="text" id="practiceInput" placeholder="e.g. to eat · 吃 · I eat" autocomplete="off" required>
+                <button type="submit">Look up</button>
+            </form>
+            <div id="practiceResults" class="results"></div>
+        </section>
 
-        <div id="manualControls" class="manual-controls" aria-hidden="true">
-            <label for="manualSource" class="manual-label">I speak / Hablo:</label>
-            <select id="manualSource" class="manual-select">
-                <option value="">Auto-detect</option>
-                <option value="english">English</option>
-                <option value="spanish">Spanish (Español)</option>
-                <option value="french">French (Français)</option>
-                <option value="hindi">Hindi (हिंदी)</option>
-                <option value="mandarin">Mandarin (中文)</option>
-                <option value="vietnamese">Vietnamese (Tiếng Việt)</option>
-            </select>
+        <!-- ============ QUIZ TAB ============ -->
+        <section id="tab-quiz" class="tab-panel" role="tabpanel" hidden>
+            <p class="panel-desc">Translate the Mandarin phrase to English. Your score is kept for the session.</p>
+            <div id="quizPrompt"></div>
+            <form id="quizForm" class="lookup-bar">
+                <input type="text" id="quizInput" placeholder="Type the English translation" autocomplete="off" required>
+                <button type="submit">Check</button>
+            </form>
+            <div id="quizFeedback" class="results"></div>
+        </section>
 
-            <label for="manualTarget" class="manual-label">Translate to / Traducir a:</label>
-            <select id="manualTarget" class="manual-select">
-                <option value="spanish">Spanish (Español)</option>
-                <option value="english">English</option>
-                <option value="french">French (Français)</option>
-                <option value="hindi">Hindi (हिंदी)</option>
-                <option value="mandarin">Mandarin (中文)</option>
-                <option value="vietnamese">Vietnamese (Tiếng Việt)</option>
-            </select>
-        </div>
+        <!-- ============ TRANSLATOR TAB ============ -->
+        <section id="tab-translator" class="tab-panel" role="tabpanel" hidden>
+            <p class="panel-desc">Translate any word or short phrase. Type "alphabet" or "pinyin" for the Mandarin sounds. Auto-detects the language as you type.</p>
+            <form id="translateForm" class="controls" action="#">
+                <label for="input" class="visually-hidden">Text to translate (要翻译的文本)</label>
+                <input type="text" id="input" inputmode="text" autocomplete="off" placeholder="Type a word or phrase... (输入单词或短语...)">
+                <button type="submit" id="translateBtn" class="btn">Translate / 翻译</button>
+            </form>
 
-        <div id="output" class="output" role="status" aria-live="polite"></div>
+            <div id="detectBar" class="detect-bar" aria-live="polite">
+                <div id="detectedInfo" class="detected-info">Detected: — → Translating to: —</div>
+                <label class="manual-toggle">
+                    <input type="checkbox" id="manualToggle"> <span id="manualToggleLabel">Manual mode</span>
+                </label>
+            </div>
 
-        <small class="help">Tip: use short phrases for best results. Tap the button or press Enter. (Consejo: use frases cortas para mejores resultados. Pulse el botón o presione Enter.)</small>
+            <div id="manualControls" class="manual-controls" aria-hidden="true">
+                <label for="manualSource" class="manual-label">I speak / 我说:</label>
+                <select id="manualSource" class="manual-select">
+                    <option value="">Auto-detect</option>
+                    <option value="english">English</option>
+                    <option value="mandarin">Mandarin (中文)</option>
+                    <option value="spanish">Spanish (Español)</option>
+                    <option value="french">French (Français)</option>
+                    <option value="hindi">Hindi (हिंदी)</option>
+                    <option value="vietnamese">Vietnamese (Tiếng Việt)</option>
+                </select>
+
+                <label for="manualTarget" class="manual-label">Translate to / 翻译成:</label>
+                <select id="manualTarget" class="manual-select">
+                    <option value="mandarin">Mandarin (中文)</option>
+                    <option value="english">English</option>
+                    <option value="spanish">Spanish (Español)</option>
+                    <option value="french">French (Français)</option>
+                    <option value="hindi">Hindi (हिंदी)</option>
+                    <option value="vietnamese">Vietnamese (Tiếng Việt)</option>
+                </select>
+            </div>
+
+            <div id="output" class="output" role="status" aria-live="polite"></div>
+            <button type="button" id="playBtn" class="btn play-btn" style="display:none;"><svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg> Play</button>
+        </section>
     </div>
-        <!-- Modal and dropdowns removed: auto-detecting language as you type -->
+
     <script src="script-client.js"></script>
     <script type="module" src="mandarin_script.js"></script>
 </body>
