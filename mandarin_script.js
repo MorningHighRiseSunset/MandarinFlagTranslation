@@ -22,6 +22,16 @@ const tenseDefinitions = {
   "Future (Continuous)": "Actions that will be ongoing (I will be doing)."
 };
 
+const practiceForm = document.getElementById('practiceForm');
+const practiceInput = document.getElementById('practiceInput');
+const practiceResults = document.getElementById('practiceResults');
+const quizForm = document.getElementById('quizForm');
+const quizInput = document.getElementById('quizInput');
+const quizFeedback = document.getElementById('quizFeedback');
+const quizPrompt = document.getElementById('quizPrompt');
+let lastPracticeInput = "";
+let quizLoaded = false;
+
 // --- Accent-insensitive normalization helper ---
 function normalizeMandarin(str) {
   return str
@@ -717,16 +727,6 @@ const irregulars = {
   }
 }
 
-// --- Tab switching + smart practice lookup ---
-const practiceForm = document.getElementById('practiceForm');
-const practiceInput = document.getElementById('practiceInput');
-const practiceResults = document.getElementById('practiceResults');
-const quizForm = document.getElementById('quizForm');
-const quizInput = document.getElementById('quizInput');
-const quizFeedback = document.getElementById('quizFeedback');
-const quizPrompt = document.getElementById('quizPrompt');
-let lastPracticeInput = "";
-let quizLoaded = false;
 
 function looksEnglishInfinitive(s) {
   return /^to\s/i.test(s);
